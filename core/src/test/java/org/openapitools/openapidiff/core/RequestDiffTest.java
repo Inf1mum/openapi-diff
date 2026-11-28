@@ -48,4 +48,18 @@ public class RequestDiffTest {
     assertThat(operation.isCompatible()).isFalse();
     assertThat(changedOpenApi.isChanged().isIncompatible()).isTrue();
   }
+
+  @Test
+  public void testRequestBodyRemovalIsIncompatible() {
+    // required -> absent: clients that keep sending the required body break
+    ChangedOpenApi changedOpenApi =
+        OpenApiCompare.fromLocations(
+            "bc_request_body_required_deleted_1.yaml", "bc_request_body_required_deleted_2.yaml");
+    assertThat(changedOpenApi.getChangedOperations()).hasSize(1);
+    ChangedOperation operation = changedOpenApi.getChangedOperations().get(0);
+    assertThat(operation.isCompatible()).isFalse();
+    assertThat(operation.getRequestBody()).isNotNull();
+    assertThat(operation.getRequestBody().isChanged().isIncompatible()).isTrue();
+    assertThat(changedOpenApi.isChanged().isIncompatible()).isTrue();
+  }
 }
