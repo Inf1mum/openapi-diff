@@ -43,7 +43,7 @@ public class MarkdownRender implements Render {
 
   protected RefPointer<Schema<?>> refPointer = new RefPointer<>(RefType.SCHEMAS);
   protected ChangedOpenApi diff;
-  protected Set<Schema<?>> visitingSchemas = Collections.newSetFromMap(new IdentityHashMap<>());
+  protected Set<Schema<?>> handledSchemas = Collections.newSetFromMap(new IdentityHashMap<>());
   /**
    * A parameter which indicates whether or not metadata (summary and metadata) changes should be
    * logged in the changelog file.
@@ -52,7 +52,7 @@ public class MarkdownRender implements Render {
 
   public void render(ChangedOpenApi diff, OutputStreamWriter outputStreamWriter) {
     this.diff = diff;
-    this.visitingSchemas.clear();
+    this.handledSchemas.clear();
 
     apiTitle(
         diff.getNewSpecOpenApi().getInfo().getTitle(),
@@ -382,7 +382,7 @@ public class MarkdownRender implements Render {
   }
 
   protected String schema(int deepness, Schema schema, DiffContext context) {
-    if (!visitingSchemas.add(schema)) return "";
+    if (!handledSchemas.add(schema)) return "";
     try {
       StringBuilder sb = new StringBuilder();
       sb.append(listItem(deepness, "Enum", schema.getEnum()));
@@ -394,7 +394,7 @@ public class MarkdownRender implements Render {
       }
       return sb.toString();
     } finally {
-      visitingSchemas.remove(schema);
+      handledSchemas.remove(schema);
     }
   }
 

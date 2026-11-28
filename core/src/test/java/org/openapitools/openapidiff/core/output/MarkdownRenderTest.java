@@ -82,6 +82,14 @@ public class MarkdownRenderTest {
     assertThat(countOccurrences(markdown, "`type`")).isEqualTo(2);
   }
 
+  @Test
+  public void handledSchemasFieldRemainsAvailableToSubclasses() {
+    MarkdownRender render = new MarkdownRender();
+    assertThat(render.handledSchemas).isEmpty();
+    render.handledSchemas.clear();
+    assertThat(render.handledSchemas).isEmpty();
+  }
+
   private static int countOccurrences(String haystack, String needle) {
     int count = 0;
     int index = 0;
