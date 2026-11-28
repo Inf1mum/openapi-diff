@@ -4,6 +4,7 @@ import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.Operation;
 import io.swagger.v3.oas.models.PathItem;
+import io.swagger.v3.oas.models.headers.Header;
 import io.swagger.v3.oas.models.media.Content;
 import io.swagger.v3.oas.models.media.MediaType;
 import io.swagger.v3.oas.models.media.Schema;
@@ -63,7 +64,7 @@ public final class SchemaTypeNormalizer {
           .forEach(apiResponse -> walkApiResponse(apiResponse, visited));
     }
     if (components.getHeaders() != null) {
-      components.getHeaders().values().forEach(header -> walkSchema(header.getSchema(), visited));
+      components.getHeaders().values().forEach(header -> walkHeader(header, visited));
     }
     walkPathItems(components.getPathItems(), visited);
     if (components.getCallbacks() != null) {
@@ -121,8 +122,16 @@ public final class SchemaTypeNormalizer {
     }
     walkContent(apiResponse.getContent(), visited);
     if (apiResponse.getHeaders() != null) {
-      apiResponse.getHeaders().values().forEach(header -> walkSchema(header.getSchema(), visited));
+      apiResponse.getHeaders().values().forEach(header -> walkHeader(header, visited));
     }
+  }
+
+  private static void walkHeader(Header header, Set<Object> visited) {
+    if (header == null) {
+      return;
+    }
+    walkSchema(header.getSchema(), visited);
+    walkContent(header.getContent(), visited);
   }
 
   private static void walkContent(Content content, Set<Object> visited) {

@@ -1,0 +1,48 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "sample-api",
+    "version": "3.48.0"
+  },
+  "paths": {
+    "/sample-api/export": {
+      "get": {
+        "operationId": "exportItems_1",
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "headers": {
+              "X-Export-Id": {
+                "description": "export identifier",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "X-Rate-Limit": {
+                "$ref": "#/components/headers/XRateLimit"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "headers": {
+      "XRateLimit": {
+        "description": "requests left in the current window",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    }
+  }
+}
