@@ -81,6 +81,30 @@ public class SchemaDiffTest {
     assertNull(label.getNewRef());
   }
 
+  @Test // PR #962 review: a referenced array with a changed referenced item
+  public void schemaRefsAreKeptOnArrayItemChangedSchema() {
+    ChangedOpenApi changedOpenApi =
+        OpenApiCompare.fromLocations(
+            "schemaDiff/schema-ref-handling-array-1.yaml",
+            "schemaDiff/schema-ref-handling-array-2.yaml");
+
+    ChangedSchema arraySchema =
+        getRequestBodyChangedSchema(changedOpenApi, POST, "/pets", "application/json");
+    assertNotNull(arraySchema);
+    // The request body schema is a reference to the array component on both sides
+    assertEquals("#/components/schemas/Pets", arraySchema.getOldRef());
+    assertEquals("#/components/schemas/Pets", arraySchema.getNewRef());
+
+    // The referenced item changed; the array diff reports it under items, and the item keeps
+    // the refs IT was referenced by, not the array's refs
+    ChangedSchema item = arraySchema.getItems();
+    assertNotNull(item);
+    assertEquals("#/components/schemas/Cat", item.getOldRef());
+    assertEquals("#/components/schemas/Cat", item.getNewRef());
+    // the nested change inside the referenced item is still reported
+    assertTrue(item.getChangedProperties().get("age").isChangedType());
+  }
+
   @Test // issue #485
   public void schemaBecomesDeprecatedTest() {
     ChangedOpenApi changedOpenApi =
