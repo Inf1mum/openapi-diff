@@ -90,6 +90,20 @@ public class ConsoleRenderTest {
   }
 
   @Test
+  public void renderShowsRemovedEnumValuesWhenRequestEnumValueIsRemoved() {
+    ConsoleRender render = new ConsoleRender();
+    ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+    OutputStreamWriter outputStreamWriter = new OutputStreamWriter(outputStream);
+    ChangedOpenApi diff =
+        OpenApiCompare.fromLocations(
+            "enum_diff_request_body_1.yaml", "enum_diff_request_body_2.yaml");
+    render.render(diff, outputStreamWriter);
+    assertThat(outputStream.toString())
+        .containsSubsequence(
+            "Schema: Broken compatibility", "Removed enum value: someProperty ENUM_VALUE_2");
+  }
+
+  @Test
   public void issue870_renderDoesNotFailWhenSchemaIsNullButExampleChanged() {
     ConsoleRender render = new ConsoleRender();
     ByteArrayOutputStream outputStream = new ByteArrayOutputStream();

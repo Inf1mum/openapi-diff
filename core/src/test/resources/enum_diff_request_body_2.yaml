@@ -1,0 +1,28 @@
+openapi: 3.0.0
+info:
+  description: myDesc
+  title: myTitle
+  version: 1.0.0
+paths:
+  /resources1/{id}/resources2:
+    get:
+      operationId: listResources2
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                someProperty:
+                  type: string
+                  enum:
+                    - ENUM_VALUE_1
+      responses:
+        '200':
+          description: successful operation
