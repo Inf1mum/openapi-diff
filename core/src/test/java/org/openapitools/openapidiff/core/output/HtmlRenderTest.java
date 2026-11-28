@@ -65,7 +65,7 @@ public class HtmlRenderTest {
   @Test
   public void issue215_renderReportsSpecTitleVersionAndResultSection() {
     String html = render("petstore_v2_1.yaml", "petstore_v2_2.yaml");
-    assertThat(html).contains("(v ");
+    assertThat(html).contains("Swagger Petstore (v 1.0.0)");
     assertThat(html).contains("Result");
     assertThat(html).contains("API changes broke backward compatibility");
 
@@ -74,6 +74,13 @@ public class HtmlRenderTest {
 
     String unchangedHtml = render("petstore_v2_1.yaml", "petstore_v2_1.yaml");
     assertThat(unchangedHtml).contains("No differences. Specifications are equivalent");
+  }
+
+  @Test
+  public void issue215_renderReportsUnknownStatusCodeWithoutNullPhrase() {
+    String html = render("issue-215-status-code-1.yaml", "issue-215-status-code-2.yaml");
+    assertThat(html).doesNotContain("null");
+    assertThat(html).contains("418");
   }
 
   @Test

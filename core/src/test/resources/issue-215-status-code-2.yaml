@@ -1,0 +1,12 @@
+openapi: 3.0.0
+info:
+  version: 1.0.0
+  title: StatusCode Test
+paths:
+  /pets:
+    get:
+      responses:
+        '200':
+          description: ok
+        '418':
+          description: I'm a teapot

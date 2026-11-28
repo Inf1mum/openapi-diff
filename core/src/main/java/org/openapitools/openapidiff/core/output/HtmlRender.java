@@ -347,7 +347,8 @@ public class HtmlRender implements Render {
     if (code.equals("default") || code.matches("[1-5]XX")) {
       return code;
     }
-    return code + " " + HttpStatus.getReasonPhrase(Integer.parseInt(code));
+    String reasonPhrase = HttpStatus.getReasonPhrase(Integer.parseInt(code));
+    return reasonPhrase == null ? code : code + " " + reasonPhrase;
   }
 
   private LiTag li_addResponse(String name, ApiResponse response) {
