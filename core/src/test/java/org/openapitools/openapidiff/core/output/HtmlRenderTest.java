@@ -72,4 +72,18 @@ public class HtmlRenderTest {
     assertThat(outputStream.toString())
         .contains("<span class=\"comment\">Filter expression</span>");
   }
+
+  @Test
+  public void issue364_renderDoesNotShowNullWhenParameterLosesNotes() {
+    HtmlRender render = new HtmlRender();
+    ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+    OutputStreamWriter outputStreamWriter = new OutputStreamWriter(outputStream);
+    ChangedOpenApi diff =
+        OpenApiCompare.fromLocations(
+            "issue-364-param-notes-1.json", "issue-364-param-notes-removed.json");
+    render.render(diff, outputStreamWriter);
+    assertThat(outputStream.toString()).doesNotContain(">null<");
+    assertThat(outputStream.toString())
+        .contains("<del class=\"comment\">Number of pets returned</del>");
+  }
 }
