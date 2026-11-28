@@ -21,12 +21,10 @@ paths:
 components:
   schemas:
     WidgetCreateRequest:
-      type: object
       oneOf:
         - $ref: "#/components/schemas/Doodad"
         - $ref: "#/components/schemas/Gadget"
     WidgetCreateResponse:
-      type: object
       oneOf:
         - $ref: "#/components/schemas/Doodad"
         - $ref: "#/components/schemas/Gadget"

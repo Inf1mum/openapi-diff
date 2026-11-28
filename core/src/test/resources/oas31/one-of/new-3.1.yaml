@@ -23,7 +23,6 @@ components:
     WidgetCreateRequest:
       oneOf:
         - $ref: "#/components/schemas/Doodad"
-        - $ref: "#/components/schemas/Gadget"
     WidgetCreateResponse:
       oneOf:
         - $ref: "#/components/schemas/Doodad"
@@ -32,7 +31,7 @@ components:
       type: object
       properties:
         doodad_prop1:
-          type: integer
+          type: string
     Gadget:
       type: object
       properties:
